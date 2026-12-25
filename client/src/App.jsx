@@ -75,7 +75,7 @@ function MapUpdater({ position }) {
   return null
 }
 
-function App() {
+function Dashboard({ accountUser, onUserChange }) {
 
   const [overviewModelReadiness, setOverviewModelReadiness] = useState(null)
 
@@ -104,13 +104,12 @@ function App() {
   const [error, setError] = useState('')
   const [updatedAt, setUpdatedAt] = useState(null)
   const [weatherRefresh, setWeatherRefresh] = useState(0)
-  const [accountUser, setAccountUser] = useState(null)
   const [preferenceError, setPreferenceError] = useState('')
 
   const handleUserChange = useCallback((user) => {
-    setAccountUser(user)
+    onUserChange(user)
     setPreferenceError('')
-  }, [])
+  }, [onUserChange])
 
   useEffect(() => {
     if (!accountUser) return undefined
@@ -271,7 +270,7 @@ function App() {
             <h1>{activeNav === 'overview' ? 'Flood Monitoring' : NAV_ITEMS.find(({ id }) => id === activeNav)?.label ?? 'Flood Monitoring'}</h1>
           </div>
           <div className="top-actions">
-            <AuthWidget onUserChange={handleUserChange} />
+            <AuthWidget initialUser={accountUser} onUserChange={handleUserChange} />
             <label className="city-select">
               <MapIcon size={16} />
               <select
@@ -522,4 +521,31 @@ function App() {
   )
 }
 
+
+function App() {
+  const [user, setUser] = useState(null)
+
+  if (!user) {
+    return (
+      <main className="auth-entry">
+        <div className="auth-entry-inner">
+          <div className="auth-entry-brand">
+            <Droplets size={36} />
+            <h1>FloodGuard <span>AI</span></h1>
+          </div>
+          <p className="auth-entry-description">
+            Sign in to your flood monitoring workspace.
+          </p>
+          <AuthWidget required onUserChange={setUser} />
+        </div>
+      </main>
+    )
+  }
+
+  return (
+    <Dashboard accountUser={user} onUserChange={setUser} />
+  )
+}
+
 export default App
+

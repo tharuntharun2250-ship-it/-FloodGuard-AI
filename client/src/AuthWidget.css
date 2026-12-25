@@ -159,3 +159,36 @@
     display: none;
   }
 }
+
+.auth-entry {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: radial-gradient(ellipse at top, #123044, #080e18 65%);
+}
+.auth-entry-inner {
+  width: min(100%, 410px);
+}
+.auth-entry-brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  color: #67e8f9;
+}
+.auth-entry-brand h1 {
+  color: #eef6ff;
+  font-size: 28px;
+}
+.auth-entry-brand h1 span {
+  color: #67e8f9;
+}
+.auth-entry-description {
+  text-align: center;
+  color: #9fb3c9;
+  margin: 12px 0 24px;
+}
+.account-entry-panel .account-dialog {
+  width: 100%;
+}

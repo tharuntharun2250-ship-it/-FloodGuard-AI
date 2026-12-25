@@ -3,9 +3,10 @@ import { LogIn, LogOut, UserRound, X } from 'lucide-react'
 import api from './data/api'
 import './AuthWidget.css'
 
-function AuthWidget({ onUserChange }) {
-  const [user, setUser] = useState(null)
-  const [open, setOpen] = useState(false)
+function AuthWidget({ onUserChange, required = false, initialUser = null }) {
+  const [user, setUser] = useState(initialUser)
+  const [checking, setChecking] = useState(required)
+  const [open, setOpen] = useState(required)
   const [mode, setMode] = useState('login')
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
@@ -26,6 +27,9 @@ function AuthWidget({ onUserChange }) {
           setError(requestError?.response?.data?.error || 'Account service is unavailable.')
         }
         if (!cancelled && requestError?.response?.status === 401) onUserChange?.(null)
+      })
+      .finally(() => {
+        if (!cancelled) setChecking(false)
       })
     return () => {
       cancelled = true
@@ -64,6 +68,14 @@ function AuthWidget({ onUserChange }) {
     }
   }
 
+  if (required && checking) {
+    return (
+      <section className="account-dialog" role="status">
+        Checking account session...
+      </section>
+    )
+  }
+
   return (
     <>
       {user ? (
@@ -73,25 +85,27 @@ function AuthWidget({ onUserChange }) {
             <LogOut size={15} /> Sign out
           </button>
         </div>
-      ) : (
+      ) : !required ? (
         <button className="account-button" type="button" onClick={() => { setOpen(true); setError('') }}>
           <LogIn size={15} /> Sign in
         </button>
-      )}
+      ) : null}
 
-      {open && (
-        <div className="account-dialog-backdrop" onMouseDown={(event) => {
-          if (event.target === event.currentTarget && !busy) setOpen(false)
+      {(required || open) && (
+        <div className={required ? "account-entry-panel" : "account-dialog-backdrop"} onMouseDown={(event) => {
+          if (!required && event.target === event.currentTarget && !busy) setOpen(false)
         }}>
-          <section className="account-dialog" role="dialog" aria-modal="true" aria-labelledby="account-dialog-title">
+          <section className="account-dialog" role={required ? undefined : "dialog"} aria-modal={required ? undefined : true} aria-labelledby="account-dialog-title">
             <div className="account-dialog-heading">
               <div>
                 <span>FLOODGUARD ACCOUNT</span>
                 <h2 id="account-dialog-title">{mode === 'register' ? 'Create account' : 'Sign in'}</h2>
               </div>
-              <button className="account-close" type="button" onClick={() => setOpen(false)} aria-label="Close account dialog">
-                <X size={18} />
-              </button>
+              {!required && (
+                <button className="account-close" type="button" onClick={() => setOpen(false)} aria-label="Close account dialog">
+                  <X size={18} />
+                </button>
+              )}
             </div>
             {error && <p className="account-error" role="alert">{error}</p>}
             <form className="account-form" onSubmit={submit}>
