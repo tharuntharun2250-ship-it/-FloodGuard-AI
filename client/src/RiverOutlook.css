@@ -1,0 +1,72 @@
+
+.river-outlook {
+  margin-bottom: 24px;
+}
+
+.river-body {
+  padding: 24px;
+}
+
+.river-location {
+  color: #a3b3c7;
+  margin-bottom: 18px;
+}
+
+.river-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.river-stat {
+  background: #101c29;
+  border: 1px solid #253544;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.river-stat span {
+  font-size: 13px;
+  color: #a3b3c7;
+}
+
+.river-stat strong {
+  font-size: 28px;
+  color: #59dbe8;
+}
+
+.river-chart {
+  width: 100%;
+  height: 310px;
+  margin: 28px 0;
+}
+
+.river-meta {
+  color: #a3b3c7;
+  font-size: 13px;
+  margin: 8px 0;
+}
+
+.river-notice {
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid #66512c;
+  background: #211e1c;
+  border-radius: 10px;
+  color: #e7be69;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+@media (max-width: 650px) {
+  .river-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .river-body {
+    padding: 14px;
+  }
+}

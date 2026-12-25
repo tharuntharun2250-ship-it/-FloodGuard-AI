@@ -1,0 +1,171 @@
+
+.satellite-map .satellite-observation-tiles,
+.satellite-map .satellite-observation-tiles .leaflet-tile {
+  filter: none !important;
+  mix-blend-mode: normal !important;
+}
+
+.satellite-legend img {
+  background: #ffffff;
+  padding: 5px;
+  border-radius: 5px;
+  width: 240px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+
+/* Complete satellite reading guide */
+
+.satellite-reading-guide {
+  padding: 24px;
+  background: #0e1722;
+  border-top: 1px solid #243447;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.satellite-about-layer,
+.satellite-interpretation {
+  padding: 22px;
+  background: #111c28;
+  border: 1px solid #263849;
+  border-radius: 12px;
+  min-width: 0;
+}
+
+.satellite-reading-guide h3 {
+  color: #e2e8f0;
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 18px;
+}
+
+.satellite-guide-layer-name {
+  color: #67e8f9;
+  font-size: 16px;
+  margin: 0 0 20px;
+}
+
+.satellite-description-field {
+  margin-bottom: 18px;
+}
+
+.satellite-description-field strong {
+  color: #e2e8f0;
+  font-size: 14px;
+}
+
+.satellite-description-field p {
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 8px 0 0;
+}
+
+.satellite-description-field ul {
+  padding-left: 20px;
+  margin: 10px 0 0;
+  color: #cbd5e1;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.satellite-description-field li::marker {
+  color: #22d3ee;
+}
+
+.satellite-guide-table-wrap {
+  overflow-x: auto;
+  border: 1px solid #293747;
+  border-radius: 8px;
+}
+
+.satellite-guide-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+
+.satellite-guide-table th {
+  padding: 14px;
+  background: #172b3d;
+  color: #67e8f9;
+  font-weight: 600;
+}
+
+.satellite-guide-table td {
+  padding: 14px;
+  color: #cbd5e1;
+  border-top: 1px solid #263849;
+}
+
+.satellite-guide-table td:first-child {
+  width: 40%;
+  font-weight: 500;
+}
+
+.satellite-guide-table tbody tr:hover {
+  background: #172535;
+}
+
+.satellite-appearance {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.satellite-color-swatch {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  border: 1px solid #64748b;
+}
+
+.satellite-guide-note {
+  margin: 16px 0 0;
+  padding: 12px;
+  background: rgba(245, 158, 11, 0.07);
+  border: 1px solid rgba(245, 158, 11, 0.18);
+  border-radius: 8px;
+  color: #fbbf24;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.satellite-guide-source {
+  color: #94a3b8;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 12px 0 0;
+}
+
+@media (max-width: 1000px) {
+  .satellite-reading-guide {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .satellite-reading-guide {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .satellite-about-layer,
+  .satellite-interpretation {
+    padding: 15px;
+  }
+
+  .satellite-guide-table th,
+  .satellite-guide-table td {
+    padding: 10px;
+    font-size: 12px;
+  }
+}
+

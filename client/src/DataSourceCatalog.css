@@ -1,0 +1,146 @@
+
+.source-catalog {
+  margin-top: 20px;
+  padding: 24px;
+  background: #0f1925;
+  border: 1px solid #253344;
+  border-radius: 14px;
+}
+
+.source-catalog-header {
+  margin-bottom: 22px;
+}
+
+.source-catalog-header h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  color: #e2e8f0;
+}
+
+.source-catalog-header p {
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.source-catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.source-catalog-card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border: 1px solid #29394b;
+  border-radius: 12px;
+  background: #111e2b;
+  transition: border-color 0.2s;
+}
+
+.source-catalog-card:hover {
+  border-color: #0891b2;
+}
+
+.source-catalog-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.source-catalog-card-header h3 {
+  color: #e2e8f0;
+  font-size: 17px;
+  margin: 0 0 6px;
+}
+
+.source-catalog-card-header p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.source-type {
+  background: #12303e;
+  color: #67e8f9;
+  padding: 6px 9px;
+  border: 1px solid #225363;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: normal;
+}
+
+.source-detail {
+  margin-bottom: 15px;
+}
+
+.source-detail strong {
+  color: #cbd5e1;
+  font-size: 13px;
+}
+
+.source-detail p {
+  margin: 6px 0 0;
+  color: #94a3b8;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.source-limitation {
+  color: #e9bd76;
+  background: rgba(245, 158, 11, 0.05);
+  border: 1px solid rgba(245, 158, 11, 0.13);
+  border-radius: 7px;
+  padding: 12px;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+.source-official-link {
+  align-self: flex-start;
+  margin-top: auto;
+  color: #67e8f9;
+  text-decoration: none;
+  background: #122836;
+  border: 1px solid #245063;
+  border-radius: 7px;
+  padding: 9px 14px;
+  font-size: 13px;
+}
+
+.source-official-link:hover {
+  background: #1b3a4d;
+}
+
+.source-catalog-notice {
+  margin-top: 20px;
+  padding: 14px;
+  color: #94a3b8;
+  background: #111c28;
+  border: 1px solid #29394b;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+@media (max-width: 850px) {
+  .source-catalog-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .source-catalog {
+    padding: 14px;
+  }
+
+  .source-catalog-card {
+    padding: 16px;
+  }
+}

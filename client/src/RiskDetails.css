@@ -1,0 +1,25 @@
+
+.risk-disclosure {
+  background: #0f1824;
+  border: 1px solid #263747;
+  border-radius: 12px;
+  margin: 16px 0;
+  overflow: hidden;
+}
+
+.risk-disclosure summary {
+  padding: 20px;
+  color: #67e8f9;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.risk-disclosure summary:hover {
+  background: #132332;
+}
+
+.risk-disclosure-content {
+  padding: 16px;
+  border-top: 1px solid #263747;
+}

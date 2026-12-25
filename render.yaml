@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: floodguard-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: SESSION_COOKIE_SECURE
+        value: "true"
+      - key: SESSION_COOKIE_SAMESITE
+        value: None
+      - key: JWT_SECRET
+        sync: false
+      - key: MONGODB_URI
+        sync: false
+      - key: NASA_EARTHDATA_TOKEN
+        sync: false
+      - key: DASHBOARD_ORIGINS
+        sync: false

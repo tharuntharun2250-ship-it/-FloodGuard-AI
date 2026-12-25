@@ -1,0 +1,55 @@
+.venv/
+.vscode/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!**/.env.example
+backend/.env
+backend/.cache/
+client/node_modules/
+client/dist/
+client/.env.local
+client/.env.*.local
+**/.cache/
+**/.pytest_cache/
+floodguard-imerg-*.csv
+floodguard-sentinel1-change-candidates.*
+*.log
+# FloodGuard generated research data
+backend/data/raw/
+backend/data/processed/
+backend/.cache/
+*.joblib
+
+# Private credentials
+.env
+.env.*
+!.env.example
+.venv/
+# Private models and generated datasets
+/backend/data/
+*.pkl
+*.pickle
+*.joblib
+*.onnx
+*.h5
+*.pt
+*.tif
+*.tiff
+*.sqlite
+*.sqlite3
+*.db
+*forest*.json
+*forest*.json.gz
+*.bak
+*.backup
+*.zip
+
+# Credentials
+credentials*.json
+service-account*.json
+*.pem
+*.key
+.netrc
+

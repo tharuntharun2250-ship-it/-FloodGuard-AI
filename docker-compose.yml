@@ -1,0 +1,65 @@
+name: floodguard
+
+# Required environment variables:
+# MONGO_USERNAME and MONGO_PASSWORD must be exported before Compose starts.
+# No secret values are committed to this file.
+
+services:
+  mongodb:
+    image: mongo:7
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: "${MONGO_USERNAME:?Set MONGO_USERNAME in the environment before starting Compose}"
+      MONGO_INITDB_ROOT_PASSWORD: "${MONGO_PASSWORD:?Set MONGO_PASSWORD in the environment before starting Compose}"
+      MONGO_INITDB_DATABASE: "${MONGO_DATABASE:-floodguard}"
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - mongodb-data:/data/db
+    networks:
+      - floodguard
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "mongosh --quiet --username \"$$MONGO_INITDB_ROOT_USERNAME\" --password \"$$MONGO_INITDB_ROOT_PASSWORD\" --authenticationDatabase admin --eval 'db.adminCommand(\"ping\").ok' | grep -q 1",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file:
+      - path: ./backend/.env
+        required: false
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "8787"
+      MONGODB_URI: "mongodb://${MONGO_USERNAME:?Set MONGO_USERNAME in the environment before starting Compose}:${MONGO_PASSWORD:?Set MONGO_PASSWORD in the environment before starting Compose}@mongodb:27017/${MONGO_DATABASE:-floodguard}?authSource=admin"
+      DASHBOARD_ORIGINS: "${DASHBOARD_ORIGINS:-http://127.0.0.1:8787}"
+    ports:
+      - "127.0.0.1:8787:8787"
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    networks:
+      - floodguard
+    healthcheck:
+      test: ["CMD-SHELL", "python -c 'import urllib.request; urllib.request.urlopen(\"http://127.0.0.1:8787/\", timeout=3)'"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+networks:
+  floodguard:
+    driver: bridge
+    internal: false
+
+volumes:
+  mongodb-data:

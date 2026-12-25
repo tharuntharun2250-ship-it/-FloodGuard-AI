@@ -1,0 +1,40 @@
+
+.official-alerts-list {
+  display: grid;
+  gap: 14px;
+  max-height: 600px;
+  overflow-y: auto;
+  margin-top: 18px;
+}
+
+.official-alert-card {
+  border: 1px solid #304354;
+  border-radius: 12px;
+  padding: 20px;
+  background: #101c29;
+  line-height: 1.6;
+}
+
+.official-alert-heading {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: #58dbe8;
+  margin-bottom: 12px;
+}
+
+.official-alert-heading span {
+  font-size: 12px;
+  color: #bcc7d4;
+  background: #233041;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.official-alert-link {
+  display: inline-block;
+  color: #58dbe8;
+  font-size: 13px;
+  margin: 8px 0;
+}
