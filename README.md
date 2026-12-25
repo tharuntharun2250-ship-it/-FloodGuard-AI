@@ -1,42 +1,72 @@
-# FloodGuard AI
+﻿# FloodGuard AI
 
-A full-stack flood monitoring and machine learning research prototype
+Full-stack flood monitoring and machine learning research platform
 focused on Tamil Nadu, India.
+
+## Live Website
+
+[Launch FloodGuard AI](https://floodguard-ai-m75y.onrender.com)
 
 ## Features
 
-- Interactive geographical monitoring map
-- Current weather and rainfall analytics
-- Satellite imagery using NOAA VIIRS, MODIS and NASA IMERG
-- City-based flood monitoring
+- Secure user registration and login
+- Interactive flood monitoring map
+- Weather monitoring and rainfall analytics
+- Satellite imagery using NOAA VIIRS and MODIS
+- NASA GPM IMERG rainfall observations
+- Location-based flood monitoring across 13 cities
+- Sentinel-1 radar change analysis
 - Official NDMA SACHET disaster alerts
 - Copernicus GloFAS river discharge forecasts
-- Random Forest research and evaluation interface
-- User authentication and saved analysis history
-- MongoDB-supported user storage
+- Random Forest model research and evaluation
+- Saved analysis history
 
 ## Technology Stack
 
-- React, Vite, JavaScript and CSS
-- Python backend and REST APIs
-- MongoDB
-- Leaflet, OpenStreetMap and Recharts
-- Random Forest machine learning
+| Component | Technology |
+|---|---|
+| Frontend | React, Vite, JavaScript, CSS |
+| Backend | Python, REST APIs |
+| Database | MongoDB Atlas |
+| Authentication | JWT and password hashing |
+| Machine Learning | Random Forest |
+| Maps | Leaflet, OpenStreetMap |
+| Visualization | Recharts |
+| Deployment | Docker, Render |
+| CI/CD | GitHub Actions |
 
 ## Data Sources
 
-NASA GIBS, NASA GPM IMERG, Open-Meteo, Copernicus GloFAS,
-Google Earth Engine, Sentinel-1, ASF DAAC and NDMA SACHET.
+- NASA GIBS
+- NASA GPM IMERG
+- NOAA VIIRS
+- Open-Meteo
+- Sentinel-1 and ASF DAAC
+- Copernicus GloFAS
+- Google Earth Engine (research)
+- NDMA SACHET
 
-## Running Locally on Windows
+## Machine Learning Research
 
-Create a Python virtual environment:
+- Historical samples: 6,599
+- Flood events: 10
+- Spatial blocks: 340
+- Combined holdout accuracy: 81.12%
+
+A small recent exploratory evaluation detected 0 of 6 flooded
+candidates. Live AI predictions remain disabled pending validation.
+
+FloodGuard AI is a research prototype, not a validated operational
+flood warning system.
+
+## Local Installation
+
+Create the Python environment:
 
     py -m venv .venv
     .venv/Scripts/python.exe -m pip install -r backend/requirements.txt
 
-External data services and MongoDB may require configuration
-using the provided .env.example files.
+Configure backend environment variables using backend/.env.example.
 
 Start the backend:
 
@@ -45,32 +75,17 @@ Start the backend:
 Open another terminal:
 
     cd client
-    npm install
+    npm ci
     npm run dev
 
 Open http://localhost:5173.
 
-Additional research and raster-processing dependencies are documented
-in the backend requirements files.
+Some research features require additional dependencies, credentials
+and private model artifacts.
 
-## Machine Learning Research
+## Data Privacy and Licensing
 
-The private research model was evaluated using 6,599 historical samples
-across 10 flood events and 340 spatial blocks.
+Private credentials, database records, training datasets and model
+artifacts are excluded from this repository.
 
-Historical combined holdout accuracy was 81.12%.
-However, a small recent exploratory evaluation detected none of six
-flooded candidates.
-
-Live AI risk predictions are disabled pending appropriate scientific
-validation. This application is not an operational flood warning system.
-
-## Data and Privacy
-
-Private training datasets, trained model artifacts, evaluation files,
-database records and credentials are not distributed in this repository.
-
-Some research features require privately configured data services
-and research artifacts. Missing information is reported as unavailable.
-
-Refer to DATA_LICENSES.md for source-specific licensing considerations.
+See [DATA_LICENSES.md](DATA_LICENSES.md) for licensing details.
