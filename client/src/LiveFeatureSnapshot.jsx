@@ -26,20 +26,13 @@ export default function LiveFeatureSnapshot({ city }) {
 
   const key = `${name}:${lat}:${lon}:${refresh}`
 
+
+  const validLocation = Number.isFinite(lat) && Number.isFinite(lon)
+
   useEffect(() => {
     const controller = new AbortController()
 
-    if (!Number.isFinite(lat) || !Number.isFinite(lon)) {
-      setState({
-        key,
-        loading: false,
-        data: null,
-        error: 'Select a valid city.',
-      })
-      return
-    }
-
-    setState({ key, loading: true, data: null, error: '' })
+    if (!validLocation) return () => controller.abort()
 
     api.get('/api/model/features', {
       params: { lat, lon, name },
@@ -62,10 +55,13 @@ export default function LiveFeatureSnapshot({ city }) {
     })
 
     return () => controller.abort()
-  }, [key, lat, lon, name])
+  }, [key, lat, lon, name, validLocation])
 
-  const loading = state.key !== key || state.loading
-  const data = state.key === key ? state.data : null
+  const loading = validLocation && (state.key !== key || state.loading)
+  const data = validLocation && state.key === key ? state.data : null
+  const error = !validLocation
+    ? 'Select a valid city.'
+    : state.key === key ? state.error : ''
 
   return (
     <article className="panel model-readiness-panel live-feature-panel">
@@ -92,10 +88,10 @@ export default function LiveFeatureSnapshot({ city }) {
         </p>
       )}
 
-      {!loading && state.error && (
+      {!loading && error && (
         <p className="live-feature-warning">
           <AlertTriangle size={18} />
-          {state.error}
+          {error}
         </p>
       )}
 

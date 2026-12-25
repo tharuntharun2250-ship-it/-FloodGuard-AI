@@ -123,41 +123,68 @@ export function CityFloodCheck({
   city, api, current, weekRain, weatherLoading,
   weatherError, updatedAt, refresh
 }) {
-  const [features, setFeatures] = useState(null)
-  const [alerts, setAlerts] = useState(null)
-  const [featureError, setFeatureError] = useState(false)
-  const [alertError, setAlertError] = useState(false)
+
+  const [featureResult, setFeatureResult] = useState(null)
+  const [alertResult, setAlertResult] = useState(null)
   const [revision, setRevision] = useState(0)
+  const [clock, setClock] = useState(0)
+
+  const requestKey = JSON.stringify([
+    city.name, city.lat, city.lon, refresh, revision
+  ])
+
+  const features = featureResult?.key === requestKey
+    ? featureResult.data : null
+
+  const alerts = alertResult?.key === requestKey
+    ? alertResult.data : null
+
+  const featureError = featureResult?.key === requestKey
+    && featureResult.error
+
+  const alertError = alertResult?.key === requestKey
+    && alertResult.error
+
+  const now = Math.max(clock,
+    alertResult?.key === requestKey
+      ? (alertResult.checkedAt ?? 0) : 0
+  )
+
+  useEffect(() => {
+    const timer = setInterval(() => setClock(Date.now()), 30000)
+    return () => clearInterval(timer)
+  }, [])
 
   useEffect(() => {
     const controller = new AbortController()
-
-    setFeatures(null)
-    setAlerts(null)
-    setFeatureError(false)
-    setAlertError(false)
 
     api.get('/api/model/features', {
       params: { lat: city.lat, lon: city.lon, name: city.name },
       signal: controller.signal,
       timeout: 180000
     }).then(({ data }) => {
-      if (!controller.signal.aborted) setFeatures(data)
+      if (!controller.signal.aborted)
+        setFeatureResult({ key: requestKey, data, error: false })
     }).catch(() => {
-      if (!controller.signal.aborted) setFeatureError(true)
+      if (!controller.signal.aborted)
+        setFeatureResult({ key: requestKey, data: null, error: true })
     })
 
     api.get('/api/alerts/official', {
       signal: controller.signal,
       timeout: 160000
     }).then(({ data }) => {
-      if (!controller.signal.aborted) setAlerts(data)
+      if (!controller.signal.aborted)
+        setAlertResult({
+          key: requestKey, data, error: false, checkedAt: Date.now()
+        })
     }).catch(() => {
-      if (!controller.signal.aborted) setAlertError(true)
+      if (!controller.signal.aborted)
+        setAlertResult({ key: requestKey, data: null, error: true })
     })
 
     return () => controller.abort()
-  }, [api, city.name, city.lat, city.lon, refresh, revision])
+  }, [api, city.name, city.lat, city.lon, requestKey])
 
   const records = Array.isArray(alerts?.records)
     ? alerts.records : []
@@ -169,7 +196,7 @@ export function CityFloodCheck({
     (!record.status || /^actual$/i.test(record.status)) &&
     !/^cancel$/i.test(record.msgType || record.msg_type || '') &&
     Number.isFinite(Date.parse(record.expires)) &&
-    Date.parse(record.expires) > Date.now()
+    Date.parse(record.expires) > now
   )
 
   const weatherReady = !weatherLoading && !weatherError

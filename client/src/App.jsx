@@ -11,14 +11,12 @@ import {
   Database,
   Droplets,
   FileClock,
-  FileText,
   LayoutDashboard,
   Map as MapIcon,
   Menu,
   RefreshCw,
   ScanLine,
   Satellite,
-  Settings,
   Sparkles,
   ThermometerSun,
   Wind,
@@ -33,7 +31,6 @@ import api from './data/api'
 
 const SatellitePage = lazy(() => import('./SatellitePage'))
 const RainfallAnalytics = lazy(() => import('./RainfallAnalytics'))
-const FloodDetection = lazy(() => import('./FloodDetection'))
 const RecentEvaluation = lazy(() => import('./RecentEvaluation'))
 const OfficialAlerts = lazy(() => import('./OfficialAlerts'))
 const RiverOutlook = lazy(() => import('./RiverOutlook'))

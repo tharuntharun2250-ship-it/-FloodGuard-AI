@@ -16,45 +16,45 @@ import './RiverOutlook.css'
 
 export default function RiverOutlook({ city }) {
 
-  const [data, setData] = useState(null)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState('')
+
+  const [state, setState] = useState(null)
   const [refresh, setRefresh] = useState(0)
 
   const lat = Number(city?.lat)
   const lon = Number(city?.lon)
+  const validLocation = Number.isFinite(lat) && Number.isFinite(lon)
+  const key = `${lat}:${lon}:${refresh}`
+
+  const data = validLocation && state?.key === key ? state.data : null
+  const loading = validLocation && state?.key !== key
+  const error = !validLocation
+    ? 'Location coordinates unavailable.'
+    : state?.key === key ? state.error : ''
 
   useEffect(() => {
     const controller = new AbortController()
 
-    setData(null)
-    setLoading(true)
-    setError('')
-
-    if (!Number.isFinite(lat) || !Number.isFinite(lon)) {
-      setLoading(false)
-      setError('Location coordinates unavailable.')
-      return () => controller.abort()
-    }
+    if (!validLocation) return () => controller.abort()
 
     api.get('/api/forecast/river', {
       params: { lat, lon },
       timeout: 60000,
       signal: controller.signal
     }).then(({ data }) => {
-      if (!controller.signal.aborted) setData(data)
+      if (!controller.signal.aborted)
+        setState({ key, data, error: '' })
     }).catch((err) => {
-      if (!controller.signal.aborted) {
-        setError(err.response?.data?.error ||
-          'River forecast could not be retrieved.')
-      }
-    }).finally(() => {
-      if (!controller.signal.aborted) setLoading(false)
+      if (!controller.signal.aborted)
+        setState({
+          key,
+          data: null,
+          error: err.response?.data?.error
+            || 'River forecast could not be retrieved.'
+        })
     })
 
     return () => controller.abort()
-
-  }, [lat, lon, refresh])
+  }, [lat, lon, key, validLocation])
 
   const matchingData = data &&
     data.requested_latitude === lat &&
