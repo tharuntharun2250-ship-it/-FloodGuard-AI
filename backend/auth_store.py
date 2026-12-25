@@ -105,7 +105,13 @@ class AuthStore:
             if mongo_client is not None:
                 mongo_client.close()
             raise
-        except Exception:
+        except Exception as error:
+            import logging
+            logging.error(
+                "MONGO ERROR: %s | code=%s",
+                type(error).__name__,
+                getattr(error, "code", None),
+            )
             if mongo_client is not None:
                 try:
                     mongo_client.close()
